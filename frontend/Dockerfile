@@ -1,4 +1,4 @@
-FROM node:26.13.0-slim AS builder
+FROM node:26.13.1-slim AS builder
 
 WORKDIR /app
 
@@ -13,7 +13,7 @@ RUN npx -y npm@11 ci
 COPY . .
 RUN npm run build
 
-FROM nginx:1.30.7-alpine
+FROM nginx:1.30.8-alpine
 # Alpine security fixes land between base image releases; CI's Trivy gate
 # fails on fixable HIGH and CRITICAL findings.
 # Run nginx unprivileged so the container starts with --cap-drop ALL.
